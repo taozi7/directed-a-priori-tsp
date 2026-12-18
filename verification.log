@@ -1,0 +1,119 @@
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+✔ [858/870] Built Gap.Route
+✔ [862/882] Built Gap.Model
+✔ [864/882] Built Gap.Ranks
+✔ [866/886] Built Gap.Segments
+✔ [867/886] Built Gap.Tracks
+✔ [872/887] Built Gap.Decomposition
+✔ [873/894] Built Gap.Force
+✔ [874/894] Built Gap.Budget
+✔ [877/956] Built Gap.Windows
+✔ [897/956] Built Gap.Occupancy
+✔ [898/956] Built Gap.Runs
+✔ [899/956] Built Gap.RankGeometry
+✔ [900/956] Built Gap.TrackRegion
+✔ [901/956] Built Gap.Peel
+✔ [902/956] Built Gap.Reset
+✔ [904/956] Built Gap.Color
+✔ [905/956] Built Gap.Round
+✔ [906/956] Built Gap.Product
+✔ [907/956] Built Gap.Depot
+✔ [908/959] Built Gap.RankBins
+✔ [910/959] Built Gap.SparseReset
+✔ [911/959] Built Gap.Dyadic
+✔ [912/960] Built Gap.Service
+✔ [916/961] Built Gap.Far
+✔ [917/961] Built Gap.Grid
+✔ [918/962] Built Gap.WindowProduct
+✔ [919/962] Built Gap.Bands
+✔ [923/962] Built Gap.Batch
+✔ [924/962] Built Gap.Assembly
+✔ [925/962] Built Gap.Lower
+✔ [927/962] Built Gap.Partition
+✔ [928/964] Built Gap.Scales
+✔ [929/964] Built Gap.Heavy
+✔ [932/981] Built Gap.CellTail
+✔ [933/981] Built Gap.Realize
+✔ [943/981] Built Gap.Geometry
+✔ [945/981] Built Gap.Transitions
+✔ [946/981] Built Gap.Chronology
+✔ [947/981] Built Gap.Cubic
+✔ [948/981] Built Gap.Light
+✔ [949/981] Built Gap.Ordered
+✔ [950/981] Built Gap.Cells
+✔ [952/981] Built Gap.RegularScale
+✔ [953/981] Built Gap.Reference
+✔ [955/981] Built Gap.WholeLayer
+✔ [956/981] Built Gap.Parameters
+✔ [957/981] Built Gap.Reduction
+✔ [958/981] Built Gap.ShortReturn
+✔ [959/981] Built Gap.CutScale
+✔ [960/981] Built Gap.Supremum
+✔ [961/981] Built Gap.Encoding
+✔ [962/981] Built Gap.Relabel
+✔ [963/981] Built Gap.HeavyBlocks
+✔ [964/981] Built Gap.RegionCount
+✔ [965/981] Built Gap.Good
+✔ [966/981] Built Gap.Board
+✔ [967/981] Built Gap.Action
+✔ [968/981] Built Gap.Endpoints
+✔ [969/981] Built Gap.ManyLarge
+✔ [970/981] Built Gap.Loss
+✔ [971/981] Built Gap.Matrix
+✔ [972/981] Built Gap.LargeClass
+✔ [973/981] Built Gap.LocalCase
+✔ [974/981] Built Gap.LayerTape
+✔ [975/981] Built Gap.Strip
+✔ [976/981] Built Gap.Pick
+✔ [977/981] Built Gap.ServeRegion
+✔ [978/981] Built Gap.Combine
+✔ [979/981] Built Gap.Extraction
+✔ [980/981] Built Gap
+Build completed successfully.
+Gap.adaptivity_gap :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∃ n₀,
+          2 ≤ n₀ ∧
+            ∀ (n : ℕ),
+              n₀ ≤ n →
+                c * ↑n ≤ ↑(Nat.log 2 n) * Gap.Supremum.equalGap n ^ 3 ∧
+                  ↑(Nat.log 2 n) * Gap.Supremum.equalGap n ^ 3 ≤ ↑(Nat.log 2 n) * Gap.Supremum.gap n ^ 3 ∧
+                    ↑(Nat.log 2 n) * Gap.Supremum.gap n ^ 3 ≤ C * ↑n
+Gap.finite_bounds (n : ℕ) (hn : 2 ^ 819200 ≤ n) :
+  1 / (2 * 16384 ^ 3) * ↑n ≤ ↑(Nat.log 2 n) * Gap.Supremum.equalGap n ^ 3 ∧
+    ↑(Nat.log 2 n) * Gap.Supremum.equalGap n ^ 3 ≤ ↑(Nat.log 2 n) * Gap.Supremum.gap n ^ 3 ∧
+      ↑(Nat.log 2 n) * Gap.Supremum.gap n ^ 3 ≤ (6 * Gap.Target.C₀) ^ 3 * 8 * ↑n
+Gap.upper_all :
+  ∃ C,
+    0 < C ∧
+      ∃ n₀,
+        2 ≤ n₀ ∧
+          ∀ (U : Type) [inst : DecidableEq U] (I : Gap.Model.Instance U),
+            n₀ ≤ I.vertices.length →
+              ↑(Nat.log 2 I.vertices.length) * Gap.Model.P I ^ 3 ≤ C * ↑I.vertices.length * Gap.Model.B I ^ 3
+'Gap.adaptivity_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.upper_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Relabel.ratios_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Relabel.equal_ratios_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Target.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Target.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Target.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Target.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Target.good_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Encoding.visits_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Ranks.Network.integral_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Ranks.Cell.integral_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Reset.restoration_fintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Cubic.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.lowerEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Model.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 3272 declarations across 70 modules, including 2214 public declarations.
+Transitive axioms found [propext, Quot.sound, Classical.choice]
+Kernel replay checked 3246 declarations across 70 Gap modules.
+Included 10 repeated theorem proofs. Skipped 658 unsafe or partial compiler declarations.

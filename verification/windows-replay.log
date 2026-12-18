@@ -1,0 +1,135 @@
+Directed a priori TSP | Local verification from source | Windows x86-64
+SHA256SUMS: all 79 entries match. Project files read from the supplied archive.
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+6caaee842e9495688c1567e78c0e68dbb96942aa
+mathlib = c44e0c8ee63ca166450922a373c7409c5d26b00b (external dependencies from mathlib cache)
+Project compilation with lean -j 2 -s 32768 -o <object> <source> in dependency order, no supplied project objects.
+OK  1/70 Gap.Ranks (5.2s)
+OK  2/70 Gap.Decomposition (2.4s)
+OK  3/70 Gap.Tracks (15.5s)
+OK  4/70 Gap.RankGeometry (5.3s)
+OK  5/70 Gap.Occupancy (11.5s)
+OK  6/70 Gap.RankBins (5.7s)
+OK  7/70 Gap.Route (1.5s)
+OK  8/70 Gap.Model (3.9s)
+OK  9/70 Gap.Product (3.9s)
+OK 10/70 Gap.Force (4.3s)
+OK 11/70 Gap.Budget (6.0s)
+OK 12/70 Gap.Far (4.6s)
+OK 13/70 Gap.Windows (7.7s)
+OK 14/70 Gap.Batch (3.6s)
+OK 15/70 Gap.Segments (3.4s)
+OK 16/70 Gap.Service (4.7s)
+OK 17/70 Gap.WindowProduct (7.5s)
+OK 18/70 Gap.Geometry (5.9s)
+OK 19/70 Gap.Parameters (5.4s)
+OK 20/70 Gap.Encoding (5.1s)
+OK 21/70 Gap.RegularScale (4.5s)
+OK 22/70 Gap.Reset (5.8s)
+OK 23/70 Gap.Assembly (6.9s)
+OK 24/70 Gap.CutScale (6.3s)
+OK 25/70 Gap.Runs (3.6s)
+OK 26/70 Gap.Partition (7.6s)
+OK 27/70 Gap.Reference (4.9s)
+OK 28/70 Gap.ShortReturn (4.0s)
+OK 29/70 Gap.HeavyBlocks (4.7s)
+OK 30/70 Gap.Ordered (4.2s)
+OK 31/70 Gap.Cells (4.3s)
+OK 32/70 Gap.CellTail (4.4s)
+OK 33/70 Gap.Good (4.5s)
+OK 34/70 Gap.Board (3.6s)
+OK 35/70 Gap.TrackRegion (4.3s)
+OK 36/70 Gap.Realize (4.3s)
+OK 37/70 Gap.Action (3.6s)
+OK 38/70 Gap.Peel (3.4s)
+OK 39/70 Gap.Dyadic (5.0s)
+OK 40/70 Gap.Bands (4.9s)
+OK 41/70 Gap.Chronology (3.9s)
+OK 42/70 Gap.Color (3.8s)
+OK 43/70 Gap.SparseReset (4.2s)
+OK 44/70 Gap.LayerTape (4.2s)
+OK 45/70 Gap.Loss (4.6s)
+OK 46/70 Gap.Strip (4.7s)
+OK 47/70 Gap.Transitions (4.5s)
+OK 48/70 Gap.WholeLayer (4.5s)
+OK 49/70 Gap.LocalCase (6.3s)
+OK 50/70 Gap.Pick (8.4s)
+OK 51/70 Gap.LargeClass (4.6s)
+OK 52/70 Gap.ServeRegion (4.3s)
+OK 53/70 Gap.Matrix (4.6s)
+OK 54/70 Gap.ManyLarge (4.0s)
+OK 55/70 Gap.Endpoints (4.0s)
+OK 56/70 Gap.RegionCount (7.7s)
+OK 57/70 Gap.Combine (3.8s)
+OK 58/70 Gap.Heavy (4.1s)
+OK 59/70 Gap.Depot (7.3s)
+OK 60/70 Gap.Cubic (6.5s)
+OK 61/70 Gap.Round (5.5s)
+OK 62/70 Gap.Grid (8.4s)
+OK 63/70 Gap.Scales (4.3s)
+OK 64/70 Gap.Lower (4.5s)
+OK 65/70 Gap.Reduction (5.5s)
+OK 66/70 Gap.Supremum (4.7s)
+OK 67/70 Gap.Relabel (4.1s)
+OK 68/70 Gap.Extraction (4.4s)
+OK 69/70 Gap.Light (7.0s)
+OK 70/70 Gap (3.5s)
+
+Fresh audit, replay, reference check and final supplement check on the objects compiled above.
+> lean Audit.lean
+Gap.adaptivity_gap :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∃ n₀,
+          2 ≤ n₀ ∧
+            ∀ (n : ℕ),
+              n₀ ≤ n →
+                c * ↑n ≤ ↑(Nat.log 2 n) * Gap.Supremum.equalGap n ^ 3 ∧
+                  ↑(Nat.log 2 n) * Gap.Supremum.equalGap n ^ 3 ≤ ↑(Nat.log 2 n) * Gap.Supremum.gap n ^ 3 ∧
+                    ↑(Nat.log 2 n) * Gap.Supremum.gap n ^ 3 ≤ C * ↑n
+Gap.finite_bounds (n : ℕ) (hn : 2 ^ 819200 ≤ n) :
+  1 / (2 * 16384 ^ 3) * ↑n ≤ ↑(Nat.log 2 n) * Gap.Supremum.equalGap n ^ 3 ∧
+    ↑(Nat.log 2 n) * Gap.Supremum.equalGap n ^ 3 ≤ ↑(Nat.log 2 n) * Gap.Supremum.gap n ^ 3 ∧
+      ↑(Nat.log 2 n) * Gap.Supremum.gap n ^ 3 ≤ (6 * Gap.Target.C₀) ^ 3 * 8 * ↑n
+Gap.upper_all :
+  ∃ C,
+    0 < C ∧
+      ∃ n₀,
+        2 ≤ n₀ ∧
+          ∀ (U : Type) [inst : DecidableEq U] (I : Gap.Model.Instance U),
+            n₀ ≤ I.vertices.length →
+              ↑(Nat.log 2 I.vertices.length) * Gap.Model.P I ^ 3 ≤ C * ↑I.vertices.length * Gap.Model.B I ^ 3
+'Gap.adaptivity_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.upper_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Relabel.ratios_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Relabel.equal_ratios_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Target.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Target.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Target.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Target.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Target.good_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Encoding.visits_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Ranks.Network.integral_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Ranks.Cell.integral_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Reset.restoration_fintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Cubic.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.lowerEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Model.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 3272 declarations across 70 modules, including 2214 public declarations.
+Transitive axioms found [propext, Quot.sound, Classical.choice]
+> lean --run Replay.lean
+Kernel replay checked 3246 declarations across 70 Gap modules.
+Included 10 repeated theorem proofs. Skipped 658 unsafe or partial compiler declarations.
+> lean CheckReferences.lean (manuscript cross-references)
+Resolved all 183 #check commands.
+> lean AllSizes.lean (separate supplement, SHA-256 f3cf72b9bbbd2c740cbeb1b505217a842ea1acea8806bb55650c8d20be6b65e6)
+Review.all_sizes (n : ℕ) (hn : 2 ≤ n) :
+  1 / (2 * 16384 ^ 3) * ↑n ≤ ↑(Nat.log 2 n) * equalGap n ^ 3 ∧
+    ↑(Nat.log 2 n) * equalGap n ^ 3 ≤ ↑(Nat.log 2 n) * gap n ^ 3 ∧
+      ↑(Nat.log 2 n) * gap n ^ 3 ≤ (6 * (2600 * 100000000 * 40000 + 307212)) ^ 3 * 8 * ↑n
+'Review.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK
